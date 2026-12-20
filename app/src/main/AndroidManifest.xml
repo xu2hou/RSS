@@ -28,11 +28,14 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
-        <!-- 伴生模块：独立桌面入口（第二个图标），也可从设置页/快捷方式进入 -->
+        <!-- 伴生模块：独立桌面入口（第二个图标），也可从设置页/快捷方式进入。
+             taskAffinity 置空：让它拥有独立任务栈。否则主 App 已在运行时点这个图标，
+             系统只会把主 App 的任务拉到前台，备份页根本不会出现。 -->
         <activity
             android:name=".ui.backup.BackupActivity"
             android:exported="true"
-            android:label="@string/backup_title">
+            android:label="@string/backup_title"
+            android:taskAffinity="">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
